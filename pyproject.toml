@@ -1,0 +1,56 @@
+[project]
+name = "undercover"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "An AI agent that decides travel insurance claims, with human sign-off"
+readme = "README.md"
+dependencies = [
+    "fastapi>=0.141.1",
+    "httpx>=0.28.1",
+    "langchain>=1.4.2",
+    "langchain-openai>=1.6.2",
+    "python-dotenv>=1.2.3",
+    "uvicorn>=0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.16.9",
+]
+
+[tool.ruff]
+include = ["backend/**/*.py", "agent/**/*.py", "evals/**/*.py"]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W", "I", "B", "SIM", "UP", "PL", "S", "PT", "FAST", "C90", "PLR1702",
+    "A", "ARG", "BLE", "DTZ", "ERA", "G", "LOG", "PTH", "RET", "RUF",
+]
+preview = true
+explicit-preview-rules = true
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"*/tests/*" = ["S101", "PLR2004"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend", "agent", "evals"]
+pythonpath = ["."]
+addopts = "--import-mode=importlib --cov --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["backend", "agent", "evals"]
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+fail_under = 80
+
+[tool.pyright]
+include = ["backend", "agent", "evals"]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
